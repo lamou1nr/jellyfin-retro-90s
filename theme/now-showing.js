@@ -1,5 +1,5 @@
 /*
- * Retro 90s for Jellyfin 12, v1.2.0. "Now Showing" banner on the home tab.
+ * Retro 90s for Jellyfin 12, v1.3.0. "Now Showing" banner on the home tab.
  * Loaded by a <script> tag added to index.html (see install/). It does NOTHING unless the active Custom CSS
  * includes retro-banner.css (which sets --retro-banner: 1 on <html>), so other themes are not affected.
  *
@@ -13,7 +13,8 @@
   var CACHE_MS = 10 * 60 * 1000;
   var MAX_SLIDES = 7;
   var cache = { at: 0, user: null, items: null, pending: null };
-  var state = { el: null, items: [], index: 0, timer: null, layer: 0 };
+  var state = { el: null, items: [], index: 0, timer: null, layer: 0, loadedAt: -1, playedAt: 0 };
+  var badLogos = {};
 
   function enabled() {
     try {
@@ -21,9 +22,10 @@
     } catch (e) { return false; }
   }
   function api() { return window.ApiClient || null; }
-  function reducedMotion() {
-    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  function media(query) {
+    try { return !!window.matchMedia && window.matchMedia(query).matches; } catch (e) { return false; }
   }
+  function videoPlaying() { return document.documentElement.classList.contains('transparentDocument'); }
   function getJSON(path, params) {
     var c = api();
     var url = c.getUrl(path, params);
@@ -49,7 +51,7 @@
     var common = { Recursive: true, Fields: FIELDS, EnableImageTypes: 'Backdrop,Primary,Logo', ImageTypeLimit: 1 };
     var resume = getJSON('Users/' + uid + '/Items/Resume', merge(common, { Limit: 2, MediaTypes: 'Video' }));
     var recent = getJSON('Users/' + uid + '/Items', merge(common, { Limit: 16, SortBy: 'DateCreated', SortOrder: 'Descending',
-      IncludeItemTypes: 'Movie,Series', HasBackdrop: true }));
+      IncludeItemTypes: 'Movie,Series', ImageTypes: 'Backdrop' }));
     cache.pending = Promise.all([resume.catch(none), recent.catch(none)]).then(function (res) {
       var out = [], seen = {};
       (res[0] && res[0].Items || []).forEach(function (it) {
@@ -74,6 +76,18 @@
     if (!tag && it.ParentBackdropItemId) { id = it.ParentBackdropItemId; tag = it.ParentBackdropImageTags[0]; }
     return c.getUrl('Items/' + id + '/Images/Backdrop/0', { maxWidth: w, quality: 80, tag: tag });
   }
+  function logoUrl(it) {
+    var id = it.Id, tag = it.ImageTags && it.ImageTags.Logo;
+    if (!tag && it.ParentLogoImageTag) { id = it.ParentLogoItemId; tag = it.ParentLogoImageTag; }
+    return tag ? api().getUrl('Items/' + id + '/Images/Logo', { maxHeight: 240, maxWidth: 900, quality: 90, tag: tag }) : '';
+  }
+  // Fetch the next slide's artwork ahead of its turn, so the cross-fade never fades in a half-loaded picture.
+  function preload(it) {
+    if (!it) return;
+    new Image().src = backdropUrl(it);
+    var logo = logoUrl(it);
+    if (logo && !badLogos[logo]) new Image().src = logo;
+  }
   function runtime(ticks) {
     if (!ticks) return '';
     var m = Math.round(ticks / 600000000), h = Math.floor(m / 60);
@@ -86,7 +100,7 @@
     return e;
   }
 
-  function build(items) {
+  function build() {
     var root = el('section', BANNER_CLASS);
     root.setAttribute('aria-label', 'Now showing');
     root.setAttribute('aria-roledescription', 'carousel');
@@ -97,8 +111,12 @@
     body.appendChild(el('div', BANNER_CLASS + '-kicker'));
     var logo = el('img', BANNER_CLASS + '-logo'); logo.alt = ''; body.appendChild(logo);
     // Tiny logo assets (some are 150 px portrait marks) read worse than the title: fall back to text for those.
-    logo.addEventListener('load', function () { if (logo.naturalWidth < 320 || logo.naturalHeight > logo.naturalWidth) state.el.className = BANNER_CLASS; });
-    logo.addEventListener('error', function () { state.el.className = BANNER_CLASS; });
+    logo.addEventListener('load', function () {
+      if (logo.naturalWidth < 320 || logo.naturalHeight > logo.naturalWidth) noLogo();
+      logo.style.visibility = '';
+    });
+    logo.addEventListener('error', noLogo);
+    function noLogo() { badLogos[logo.getAttribute('src')] = 1; root.className = BANNER_CLASS; }
     body.appendChild(el('h2', BANNER_CLASS + '-title'));
     body.appendChild(el('div', BANNER_CLASS + '-meta'));
     body.appendChild(el('p', BANNER_CLASS + '-overview'));
@@ -111,7 +129,17 @@
     info.type = 'button';
     actions.appendChild(play); actions.appendChild(info);
     body.appendChild(actions);
-    var dots = el('div', BANNER_CLASS + '-dots');
+    body.appendChild(el('div', BANNER_CLASS + '-dots'));
+    root.appendChild(body);
+    play.addEventListener('click', function () { playItem(state.items[state.index]); });
+    info.addEventListener('click', function () { openItem(state.items[state.index]); });
+    return root;
+  }
+  // (Re)fills the slide picker. The banner's other elements stay in place, so focus on its buttons survives a reload.
+  function setItems(root, items) {
+    var dots = q(root, 'dots'), hadFocus = dots.contains(document.activeElement);
+    state.items = items;
+    dots.textContent = '';
     items.forEach(function (it, i) {
       var d = el('button', BANNER_CLASS + '-dot');
       d.type = 'button';
@@ -119,11 +147,8 @@
       d.addEventListener('click', function () { show(i, true); });
       dots.appendChild(d);
     });
-    body.appendChild(dots);
-    root.appendChild(body);
-    play.addEventListener('click', function () { playItem(state.items[state.index]); });
-    info.addEventListener('click', function () { openItem(state.items[state.index]); });
-    return root;
+    dots.style.display = items.length > 1 ? '' : 'none';
+    if (hadFocus) q(root, 'play').focus();
   }
 
   function show(i, user) {
@@ -137,13 +162,12 @@
     var isEp = it.Type === 'Episode';
     q(root, 'kicker').textContent = it._resume ? 'Continue watching' : (it.Type === 'Series' ? 'New on TV' : 'Now showing');
     q(root, 'title').textContent = isEp ? (it.SeriesName || it.Name) : it.Name;
-    var logoTag = it.ImageTags && it.ImageTags.Logo, logoId = it.Id;
-    if (!logoTag && it.ParentLogoImageTag) { logoTag = it.ParentLogoImageTag; logoId = it.ParentLogoItemId; }
-    var logo = q(root, 'logo');
-    if (logoTag) {
-      logo.src = api().getUrl('Items/' + logoId + '/Images/Logo', { maxHeight: 240, maxWidth: 900, quality: 90, tag: logoTag });
+    var logo = q(root, 'logo'), url = logoUrl(it);
+    if (url && !badLogos[url]) {
+      // A new picture stays hidden until it has loaded (its load handler shows it): never the last slide's logo.
+      if (logo.getAttribute('src') !== url) { logo.style.visibility = 'hidden'; logo.src = url; }
       root.className = BANNER_CLASS + ' has-logo';
-    } else { logo.removeAttribute('src'); root.className = BANNER_CLASS; }
+    } else { root.className = BANNER_CLASS; }
     var meta = q(root, 'meta'); meta.textContent = '';
     var bits = [];
     if (isEp) bits.push(['ep', 'S' + (it.ParentIndexNumber || 0) + ' · E' + (it.IndexNumber || 0) + '  ' + it.Name]);
@@ -160,7 +184,11 @@
     prog.firstChild.style.width = (pct || 0) + '%';
     q(root, 'play').textContent = it._resume ? '▶  Resume' : (it.Type === 'Series' ? '▶  Episodes' : '▶  Play');
     var ds = root.querySelectorAll('.' + BANNER_CLASS + '-dot');
-    for (var k = 0; k < ds.length; k++) ds[k].className = BANNER_CLASS + '-dot' + (k === i ? ' is-on' : '');
+    for (var k = 0; k < ds.length; k++) {
+      ds[k].className = BANNER_CLASS + '-dot' + (k === i ? ' is-on' : '');
+      if (k === i) ds[k].setAttribute('aria-current', 'true'); else ds[k].removeAttribute('aria-current');
+    }
+    if (state.items.length > 1) preload(state.items[(i + 1) % state.items.length]);
     if (user) restart();
   }
   function q(root, part) { return root.querySelector('.' + BANNER_CLASS + '-' + part); }
@@ -188,14 +216,21 @@
 
   function restart() {
     if (state.timer) clearInterval(state.timer);
-    state.timer = reducedMotion() ? null : setInterval(tick, ROTATE_MS);
+    state.timer = media('(prefers-reduced-motion: reduce)') ? null : setInterval(tick, ROTATE_MS);
   }
   function tick() {
     var root = state.el;
-    if (!root || !root.isConnected || document.hidden) return;
-    if (document.documentElement.classList.contains('transparentDocument')) return;  // video playing
-    if (root.contains(document.activeElement) || root.matches(':hover')) return;       // user is looking at it
+    if (!root || !root.isConnected || document.hidden || videoPlaying() || inUse(root)) return;
     if (state.items.length > 1) show((state.index + 1) % state.items.length, false);
+  }
+  // Is somebody on the banner right now? A pointer over it, or focus put there with a key or a remote. Focus left
+  // behind by a mouse click or a tap does not count; engines too old to tell (Chromium 68) count every focus.
+  function inUse(root) {
+    if (media('(hover: hover)') && root.matches(':hover')) return true;
+    var a = document.activeElement;
+    if (!a || !root.contains(a)) return false;
+    if (document.documentElement.classList.contains('layout-tv')) return true;
+    try { return a.matches(':focus-visible'); } catch (e) { return true; }
   }
 
   // While the hero is on screen, retro-crt.css lightens the scanlines (textured artwork beats against full-strength
@@ -211,25 +246,39 @@
     heroObserver.observe(node);
   }
 
+  function remove(node) {
+    node.parentNode.removeChild(node);
+    if (state.el === node) state.el = null;
+  }
   function sync() {
     var home = document.querySelector('#indexPage:not(.hide) #homeTab.is-active');
     var existing = document.querySelector('.' + BANNER_CLASS);
     if (!enabled() || !api() || !home) {
-      if (existing && !enabled()) { existing.parentNode.removeChild(existing); state.el = null; }
+      if (existing && !enabled()) remove(existing);
+      // Something is being watched, so resume positions are moving: load the slides again on the next visit.
+      if (videoPlaying()) { cache.at = 0; state.playedAt = Date.now(); }
       setHero(false);
       return;
     }
-    if (existing && home.contains(existing)) return;
-    if (existing) existing.parentNode.removeChild(existing);
+    if (Date.now() - state.playedAt < 2000) return;   // give the server a moment to store where playback stopped
+    var placed = !!existing && home.contains(existing);
+    if (placed && state.loadedAt === cache.at && (Date.now() - cache.at < CACHE_MS || inUse(existing))) return;
+    if (existing && !placed) remove(existing);
     loadItems().then(function (items) {
-      if (!items.length || document.querySelector('#homeTab.is-active .' + BANNER_CLASS)) return;
       var target = document.querySelector('#indexPage:not(.hide) #homeTab.is-active'); if (!target) return;
-      state.items = items; state.el = build(items);
-      var sections = target.querySelector('.sections');
-      target.insertBefore(state.el, sections || target.firstChild);
-      show(Math.min(state.index, items.length - 1), false);
+      var root = target.querySelector('.' + BANNER_CLASS);
+      var same = state.loadedAt === cache.at;
+      if (root && same) return;
+      if (!items.length) { if (root) remove(root); state.loadedAt = cache.at; return; }
+      if (!root) {
+        root = build();
+        target.insertBefore(root, target.querySelector('.sections') || target.firstChild);
+        watchHero(root);
+      }
+      state.el = root; state.loadedAt = cache.at;
+      setItems(root, items);
+      show(same ? Math.min(state.index, items.length - 1) : 0, false);
       restart();
-      watchHero(state.el);
     });
   }
 

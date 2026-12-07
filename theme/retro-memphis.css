@@ -1,5 +1,5 @@
 /*
- * Retro 90s for Jellyfin 12, v1.2.0. Palette: Memphis (early-90s Memphis design:
+ * Retro 90s for Jellyfin 12, v1.3.0. Palette: Memphis (early-90s Memphis design:
  * teal, hot pink, yellow, purple on dark navy). Import AFTER retro.css and BEFORE retro-crt.css.
  * The geometric motifs are a separate import: retro-memphis-shapes.css.
  * Contrast vs --retro-bg: ink 18:1, ink-2 15:1, ink-3 9:1, teal 11:1, pink 6.9:1, yellow 13:1.
@@ -47,6 +47,9 @@ html .itemMiscInfo-primary .mediaInfoItem:not(.mediaInfoOfficialRating):not(.sta
 /* Sticker Play button on detail pages. */
 html .mainDetailButtons .btnPlay { background-color: #ffd23f; color: #0f1422; border-radius: 0; box-shadow: 0.18em 0.18em 0 #ff5ca8; }
 html .mainDetailButtons .btnPlay .material-icons { color: #0f1422; }
+/* On a TV that same yellow fill is the focus cursor, so there the resting Play button is an outline. */
+html.layout-tv .mainDetailButtons .btnPlay:not(:focus) { background-color: transparent; color: #ffd23f; box-shadow: inset 0 0 0 0.14em #ffd23f; }
+html.layout-tv .mainDetailButtons .btnPlay:not(:focus) .material-icons { color: #ffd23f; }
 /* Cards hop up with a hard offset shadow on mouse hover (desktop only). */
 @media (hover: hover) and (pointer: fine) {
   html .card-hoverable:hover .cardScalable { -webkit-transform: translate(-3px, -3px); transform: translate(-3px, -3px); box-shadow: 6px 6px 0 #ff5ca8; }

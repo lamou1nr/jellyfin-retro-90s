@@ -1,5 +1,5 @@
 /*
- * Retro 90s for Jellyfin 12, v1.2.0. CRT overlay (optional, works with every palette).
+ * Retro 90s for Jellyfin 12, v1.3.0. CRT overlay (optional, works with every palette).
  * Comment out this import in Custom CSS to keep the palette and type without these effects.
  *
  * One fixed, non-interactive pseudo-element on <html> draws scanlines + vignette + rounded tube corners.

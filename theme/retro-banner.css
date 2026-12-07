@@ -1,5 +1,5 @@
 /*
- * Retro 90s for Jellyfin 12, v1.2.0. "Now Showing" banner (optional import, after the palette line).
+ * Retro 90s for Jellyfin 12, v1.3.0. "Now Showing" banner (optional import, after the palette line).
  * Turns on now-showing.js (it checks --retro-banner) and styles it. Comment this import out = no banner.
  * Chromium 68 safe: no gap, inset, clamp or aspect-ratio; line clamp via -webkit-box.
  */
@@ -9,7 +9,7 @@ html .retroNow {
   position: relative;
   overflow: hidden;
   height: 54vh;
-  min-height: 340px;
+  min-height: 25.5em;   /* in em, like everything inside it: the tallest slide (two title lines, synopsis, progress) still fits */
   max-height: 600px;
   margin: 0 3.3% 1.6em;
   background-color: var(--retro-bg-2);
@@ -17,7 +17,7 @@ html .retroNow {
   border-image: var(--retro-stripe);
   box-shadow: 0.35em 0.35em 0 rgba(var(--retro-accent-rgb), 0.35);
 }
-html.layout-tv .retroNow { height: 50vh; margin: 0 3.3% 1.2em; }
+html.layout-tv .retroNow { height: 52vh; min-height: 20.5em; margin: 0 3.3% 1.2em; }
 
 /* Two stacked backdrop layers cross-fade (opacity only: composited, cheap on the TV). */
 html .retroNow-bg {
@@ -33,10 +33,9 @@ html .retroNow-shade {
     linear-gradient(90deg, rgba(var(--retro-bg-rgb), 0.94) 0%, rgba(var(--retro-bg-rgb), 0.82) 34%, rgba(var(--retro-bg-rgb), 0.15) 72%, rgba(var(--retro-bg-rgb), 0) 100%),
     linear-gradient(0deg, rgba(var(--retro-bg-rgb), 0.85) 0%, rgba(var(--retro-bg-rgb), 0) 40%);
 }
-html .retroNow-body {
-  position: absolute; left: 4%; bottom: 9%; width: 52%;
-}
-html.layout-tv .retroNow-body { width: 56%; bottom: 8%; }
+/* Pinned to the bottom edge. Everything inside is in normal flow, so no part of it can end up under that edge. */
+html .retroNow-body { position: absolute; left: 4%; bottom: 1.45em; width: 52%; }
+html.layout-tv .retroNow-body { width: 60%; bottom: 1.3em; }
 
 html .retroNow-kicker {
   display: inline-block;
@@ -58,7 +57,7 @@ html .retroNow-title {
   text-shadow: var(--retro-banner-title-shadow, 0 0 0 transparent), 0 2px 6px rgba(0, 0, 0, 0.7);
   overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
 }
-html.layout-tv .retroNow-title { font-size: 3.6em; }
+html.layout-tv .retroNow-title { font-size: 3.3em; }
 /* The item's own logo artwork replaces the text title when it has one (hidden title text stays for readers). */
 html .retroNow-logo { display: none; max-width: 78%; max-height: 5.2em; margin: 0 0 0.5em; -webkit-filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75)); filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75)); }
 html .retroNow.has-logo .retroNow-logo { display: block; }
@@ -92,23 +91,55 @@ html .retroNow-btn {
 }
 html .retroNow-play { background-color: var(--retro-accent-3); color: var(--retro-on-accent); box-shadow: 0.22em 0.22em 0 var(--retro-accent-2); }
 html .retroNow-info { background-color: rgba(var(--retro-bg-rgb), 0.45); color: var(--retro-ink); border-color: rgba(var(--retro-ink-ch), 0.6); }
-html .retroNow-btn:focus { outline: none; }
-html .retroNow-btn:focus, html .retroNow-dot:focus { box-shadow: 0 0 0 4px var(--retro-focus), 0.3em 0.3em 0 var(--retro-accent-2); }
+html .retroNow-btn:focus, html .retroNow-dot:focus { outline: none; }
+html .retroNow-btn:focus { box-shadow: 0 0 0 4px var(--retro-focus), 0.3em 0.3em 0 var(--retro-accent-2); }
 html .retroNow-info:focus { background-color: var(--retro-focus); color: var(--retro-on-focus); border-color: var(--retro-focus); }
 @media (hover: hover) and (pointer: fine) {
   html .retroNow-btn:hover { -webkit-transform: translate(-2px, -2px); transform: translate(-2px, -2px); }
 }
 
-html .retroNow-dots { position: absolute; left: 0; bottom: -2.4em; white-space: nowrap; }
-html .retroNow-body { padding-bottom: 0; }
+/* Slide picker. The button is the click and touch target; the square it shows is its ::before. */
+html .retroNow-dots { margin: 1.1em 0 0 -0.3em; line-height: 0; white-space: nowrap; }
 html .retroNow-dot {
-  display: inline-block; width: 0.75em; height: 0.75em; margin: 0 0.45em 0 0; padding: 0;
-  border: 2px solid var(--retro-ink-3); border-radius: 0; background: transparent; cursor: pointer;
-  vertical-align: middle;
+  display: inline-block; vertical-align: middle; margin: 0; padding: 0.55em 0.3em;
+  border: 0; border-radius: 0; background: transparent; cursor: pointer; font-size: inherit; line-height: 0;
 }
-html .retroNow-dot.is-on { width: 2em; background-color: var(--retro-accent); border-color: var(--retro-accent); }
-html .retroNow { padding-bottom: 0; }
-html .retroNow-body { bottom: 13%; }
+html .retroNow-dot::before {
+  content: ""; display: block; box-sizing: border-box; width: 0.7em; height: 0.7em;
+  border: 2px solid var(--retro-ink-3);
+}
+html .retroNow-dot.is-on::before { width: 1.9em; background-color: var(--retro-accent); border-color: var(--retro-accent); }
+html .retroNow-dot:focus::before { box-shadow: 0 0 0 3px var(--retro-focus); }
+/* TV: the picker sits beside the buttons, so Up from the first row lands on Play and Left/Right walk the slides. */
+html.layout-tv .retroNow-actions, html.layout-tv .retroNow-dots { display: inline-block; vertical-align: middle; }
+html.layout-tv .retroNow-dots { margin: 0 0 0 0.5em; }
+
+/* A mouse click focuses a button too. Engines that can tell a click from a key press (Chromium 86+) keep the
+   ring for keys only; Chromium 68 does not know :focus-visible, drops these three rules and always shows it. */
+html:not(.layout-tv) .retroNow-play:focus:not(:focus-visible) { box-shadow: 0.22em 0.22em 0 var(--retro-accent-2); }
+html:not(.layout-tv) .retroNow-info:focus:not(:focus-visible) {
+  box-shadow: none; background-color: rgba(var(--retro-bg-rgb), 0.45); color: var(--retro-ink); border-color: rgba(var(--retro-ink-ch), 0.6);
+}
+html:not(.layout-tv) .retroNow-dot:focus:not(:focus-visible)::before { box-shadow: none; }
+
+/* Short windows (and 720p TVs): a smaller title and a shorter synopsis keep the block inside the minimum height. */
+@media (max-height: 52em) {
+  html .retroNow-title { font-size: 3.3em; }
+  html .retroNow-logo { max-height: 4.2em; }
+  html .retroNow-overview { -webkit-line-clamp: 2; }
+}
+/* Phones and narrow windows: the text runs the full width, so the shade rises from the bottom instead of the left. */
+@media (max-width: 50em) {
+  html .retroNow-shade {
+    background-image: linear-gradient(0deg, rgba(var(--retro-bg-rgb), 0.95) 0%, rgba(var(--retro-bg-rgb), 0.82) 42%, rgba(var(--retro-bg-rgb), 0.2) 80%, rgba(var(--retro-bg-rgb), 0) 100%);
+  }
+  html .retroNow-body { left: 5%; width: 90%; bottom: 0.7em; }
+  html .retroNow-title { font-size: 2.9em; }
+  html .retroNow-logo { max-height: 4.2em; }
+  html .retroNow-overview { -webkit-line-clamp: 2; }
+  html .retroNow-dots { margin-top: 0.5em; }
+  html .retroNow-dot { padding: 0.8em 0.35em; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html .retroNow-bg { -webkit-transition: none; transition: none; }

@@ -30,8 +30,8 @@ The Amber palette:
 
 ![Movie details with the Amber palette](docs/screenshots/amber-details.jpg)
 
-The screenshots use a demo library of open movies by the Blender Foundation and Blender
-Studio. See [THIRD-PARTY.md](THIRD-PARTY.md).
+The screenshots were taken with v1.2.0 and use a demo library of open movies by the Blender
+Foundation and Blender Studio. See [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ## What is in it
 
@@ -53,12 +53,13 @@ What was tested, and how:
 | What | Status |
 |---|---|
 | Jellyfin 12.0.0, official `jellyfin/jellyfin:12.0` Docker image | Tested. In daily use on the author's server since October 2026. |
-| Desktop layout in Chromium 136 | Tested with an automated browser on 2026-11-15: all layers load, both fonts load, no errors in the browser console. |
-| TV layout | Tested with an automated browser using an LG webOS user agent. In October 2026 the same rules were also loaded in a real Chromium 68 build, the browser generation of LG webOS 5 TVs: every rule was accepted except `scrollbar-color`, which that browser ignores. |
-| Video playback | Tested in October 2026 in the desktop and TV layouts: the CRT layer and the banner disappear while a video plays and return afterwards. |
+| Desktop layout | Tested with an automated browser, last on 2026-12-07 in Chromium 158 with all three palettes: all layers load, both fonts load, and the theme causes no errors in the browser console. |
+| TV layout | Tested with an automated browser using an LG webOS user agent, last on 2026-12-07 at 1920x1080 and 1280x720, including moving the focus with the arrow keys the way a remote does. Not tested on a real TV for v1.3.0. |
+| Chromium 68, the browser generation of LG webOS 5 TVs | In October 2026 the v1.2.0 rules were loaded in a real Chromium 68 build: every rule was accepted except `scrollbar-color`, which that browser ignores. The rules and script changes added in v1.3.0 have not been run in Chromium 68. They were only checked by reading them against the list of features that browser lacks. |
+| Video playback | Tested in the desktop and TV layouts, last on 2026-12-07: the CRT layer and the banner disappear while a video plays and return afterwards. |
 | Other Jellyfin versions (10.x, 12.1 and later) | Not tested. The theme relies on Jellyfin 12's color variables, so older versions are unlikely to work. |
 | Jellyfin installed without Docker, or with a different Docker image | Not tested. See "Manual install". |
-| Phones, and the mobile layout | Not tested. |
+| Phones, and the mobile layout | Tested on 2026-12-07 with an automated browser that imitates a phone (412 px wide, touch). Not tested on a real phone. |
 
 Custom CSS only applies to clients that are built on Jellyfin's web client. Jellyfin 12.0
 does not apply it to the admin dashboard.
@@ -99,11 +100,11 @@ starts without the theme.
    and paste this into **Custom CSS code**:
 
    ```css
-   @import url('/web/ui/retro/retro.css?v=1.2.0');
-   @import url('/web/ui/retro/retro-memphis.css?v=1.2.0');
-   @import url('/web/ui/retro/retro-memphis-shapes.css?v=1.2.0');
-   @import url('/web/ui/retro/retro-banner.css?v=1.2.0');
-   @import url('/web/ui/retro/retro-crt.css?v=1.2.0');
+   @import url('/web/ui/retro/retro.css?v=1.3.0');
+   @import url('/web/ui/retro/retro-memphis.css?v=1.3.0');
+   @import url('/web/ui/retro/retro-memphis-shapes.css?v=1.3.0');
+   @import url('/web/ui/retro/retro-banner.css?v=1.3.0');
+   @import url('/web/ui/retro/retro-crt.css?v=1.3.0');
    ```
 
 5. Save, then reload the page in your browser. On a TV, close and reopen the Jellyfin app.
@@ -124,18 +125,19 @@ Notes:
 Paste this into **Custom CSS code** instead. Nothing has to be installed on the server.
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.2.0/theme/retro.css');
-@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.2.0/theme/retro-memphis.css');
-@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.2.0/theme/retro-memphis-shapes.css');
-@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.2.0/theme/retro-crt.css');
+@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.3.0/theme/retro.css');
+@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.3.0/theme/retro-memphis.css');
+@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.3.0/theme/retro-memphis-shapes.css');
+@import url('https://cdn.jsdelivr.net/gh/lamou1nr/jellyfin-retro-90s@v1.3.0/theme/retro-crt.css');
 ```
 
 Things to know:
 
 - Every browser that opens your Jellyfin will fetch the styles and fonts from jsDelivr, a
   public CDN. With Option 1 nothing is fetched from outside your server.
-- Tested on 2026-11-15 in Chromium 136 against Jellyfin 12.0.0: the styles and both fonts
-  load from jsDelivr with no errors in the browser console.
+- Tested on 2026-11-15 with v1.2.0 in Chromium 136 against Jellyfin 12.0.0: the styles and
+  both fonts load from jsDelivr with no errors in the browser console. Not tested again for
+  v1.3.0.
 
 ### Manual install (not tested)
 
@@ -144,6 +146,18 @@ contents of `theme/` to a folder named `ui/retro` inside Jellyfin's web folder, 
 `<script src="ui/retro/now-showing.js"></script>` just before `</body>` in that folder's
 `index.html`. A Jellyfin update will replace the web folder, so this has to be repeated
 after each update. This path has not been tested.
+
+## Updating
+
+1. Replace the downloaded files with the new version. If you cloned the repository,
+   `git pull` in its folder does this.
+2. Restart the Jellyfin container. The wrapper copies the files again every time the
+   container starts.
+3. In **Custom CSS code**, change the number after `?v=` on each import line to the new
+   version and save. The number does nothing on the server. It is there so that browsers
+   fetch the new files instead of using a copy they saved earlier.
+
+With Option 2, change the version after the `@` in each line instead.
 
 ## Choosing layers and palettes
 
@@ -176,6 +190,13 @@ server for that user's resume list and recently added movies and shows, using th
 the web client already has, and shows up to seven of them with their backdrop and logo
 artwork. It sends nothing to any other server. Play opens the item's page and presses its
 own Play button, so playback goes through Jellyfin's normal path.
+
+The banner changes slide every nine seconds. It waits while the pointer is over it or while
+one of its buttons has keyboard or remote focus, and it does not move at all when the
+device asks for reduced motion. After something has been played it loads its list again,
+so the resume entry and its progress bar are up to date. With a TV remote, Up from the
+first row of the home tab reaches the banner, and Left and Right move between its buttons
+and the slide picker.
 
 The script is written in an older style of JavaScript on purpose, so that it also runs on
 the browser inside LG webOS 5 TVs.

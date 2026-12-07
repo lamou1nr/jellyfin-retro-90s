@@ -1,5 +1,5 @@
 /*
- * Retro 90s for Jellyfin 12, v1.2.0. Base layer: structure, type, ten-foot legibility, Amber palette.
+ * Retro 90s for Jellyfin 12, v1.3.0. Base layer: structure, type, ten-foot legibility, Amber palette.
  * Optional imports after it: one palette (retro-arcade.css or retro-memphis.css), retro-banner.css (Now Showing),
  * then retro-crt.css (scanlines etc.).
  *
@@ -14,34 +14,34 @@
 
 /* ---------- fonts (OFL-1.1, @fontsource 5.3.0; licenses in fonts/) ---------- */
 @font-face { font-family: "VT323"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url(fonts/vt323-latin-400-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/vt323-latin-400-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "VT323"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url(fonts/vt323-latin-ext-400-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/vt323-latin-ext-400-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-400-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-400-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-500-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-500-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-ext-500-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-ext-500-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-600-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-600-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-ext-600-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-ext-600-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 700; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-700-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-700-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 700; font-display: swap;
-  src: url(fonts/ibm-plex-mono-latin-ext-700-normal.woff2?v=1.2.0) format("woff2");
+  src: url(fonts/ibm-plex-mono-latin-ext-700-normal.woff2?v=1.3.0) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 /* ---------- tokens + Jellyfin palette (html:root outranks MUI's ":root, [data-theme=...]") ---------- */
@@ -138,19 +138,37 @@ html button, html input, html select, html textarea { font-family: inherit; }
 /* Subtitles keep a proportional face; a font set in Jellyfin's subtitle settings (inline) still wins. */
 html .videoSubtitles, html .videoSecondarySubtitles { font-family: "Noto Sans", Arial, Helvetica, sans-serif; }
 
-html .sectionTitle, html .pageTitle, html .itemName, html .emby-tab-button, html .dialogHeaderTitle,
-html .formDialogHeaderTitle, html .headerTabs .emby-tab-button, html .listGroupHeader,
-html .verticalSection > h2, html .detailSectionHeader, html .MuiAppBar-root .MuiButton-root {
+/* Display face. html:root (not html) so this outranks the Mui reset above: the pages Jellyfin renders with
+   React (Genres, Suggestions, display settings) mark their headings up as <h2 class="MuiTypography-root ...">. */
+html:root .sectionTitle, html:root .pageTitle, html:root .itemName, html:root .emby-tab-button, html:root .dialogHeaderTitle,
+html:root .formDialogHeaderTitle, html:root .actionSheetTitle, html:root .listGroupHeader, html:root .verticalSection > h2,
+html:root .detailSectionHeader, html:root .MuiTypography-h1, html:root .MuiTypography-h2, html:root .MuiAppBar-root .MuiButton-root {
   font-family: var(--retro-font-display);
   font-weight: 400;
   letter-spacing: 0.02em;
 }
 /* VT323 has a small x-height: scale display text up so it matches the body face optically. */
-html .sectionTitle { font-size: 1.95em; color: var(--retro-title); text-shadow: var(--retro-title-shadow); text-transform: uppercase; line-height: 1.05; }
-html .sectionTitleTextButton .material-icons { color: var(--retro-title); }
+html .sectionTitle, html .MuiTypography-h2 { font-size: 1.95em; color: var(--retro-title); text-shadow: var(--retro-title-shadow); text-transform: uppercase; line-height: 1.05; }
+html .sectionTitleTextButton .material-icons, html .sectionTitleTextButton .MuiSvgIcon-root { color: var(--retro-title); }
 html .pageTitle { font-size: 1.7em; color: var(--retro-accent); }
+html .formDialogHeaderTitle, html .dialogHeaderTitle, html .actionSheetTitle, html .MuiTypography-h1 {
+  font-size: 1.7em; line-height: 1.1; text-transform: uppercase; color: var(--retro-accent);
+}
+html .listGroupHeader, html .detailSectionHeader { font-size: 1.5em; line-height: 1.1; text-transform: uppercase; color: var(--retro-title); }
+/* Plain headings inside dialogs (Sort By and Sort Order in the TV and phone sort dialog, for one) */
+html .formDialog h2:not([class]) {
+  font-family: var(--retro-font-display); font-weight: 400; letter-spacing: 0.02em;
+  font-size: 1.7em; line-height: 1.1; text-transform: uppercase; color: var(--retro-title);
+}
+/* The library's view menu in the app bar is also an <h2>: it keeps the size and color of its button. */
+html .MuiAppBar-root .MuiTypography-h2 { font-size: inherit; line-height: inherit; color: inherit; text-shadow: none; }
 html .itemName { color: var(--retro-ink); line-height: 1.05; }
 html .itemName.infoText:not(.parentName) { font-size: 3.4em; color: var(--retro-accent); }
+/* Phones: the title shares its row with the poster. A smaller face keeps a long one to a few lines, and a word
+   that is still too wide breaks instead of running off the screen. */
+@media (max-width: 40em) {
+  html.layout-mobile .itemName.infoText:not(.parentName) { font-size: 2.5em; word-wrap: break-word; overflow-wrap: break-word; }
+}
 html .parentName, html .itemName.parentNameLast { color: var(--retro-ink); }
 html .emby-tab-button { font-size: 1.35em; text-transform: uppercase; color: var(--retro-ink-3); }
 html .emby-tab-button-active { color: var(--retro-accent); }
@@ -184,6 +202,8 @@ html .detailPagePrimaryContainer .itemName, html .detailPagePrimaryContainer .it
 html .detailPagePrimaryContainer .tagline, html .detailPageWrapperContainer .overview {
   text-shadow: 0 1px 2px #000, 0 0 1px #000;   /* legible over bright backdrops */
 }
+/* Desktop keeps the title on one line; leave air between its ellipsis and the Play button. */
+html.layout-desktop .detailRibbon .infoWrapper { margin-right: 1.6em; }
 html .backgroundContainer.withBackdrop { opacity: 0.9; }
 html .detailRibbon { background-color: rgba(var(--retro-bg-2-rgb), 0.86); }
 html.layout-tv .detailRibbon { background: none; }
@@ -201,7 +221,8 @@ html .actionSheet, html .dialog { background-color: var(--retro-bg-2); }
 html .actionSheetMenuItem:focus, html .listItem:focus { background-color: rgba(var(--retro-focus-rgb), 0.18); }
 
 /* Header + nav */
-html .skinHeader-withBackground, html .MuiAppBar-root.MuiAppBar-colorTransparent {
+/* Every state of the desktop app bar: it switches from colorTransparent to colorDefault once the page scrolls. */
+html .skinHeader-withBackground, html .MuiAppBar-root {
   border-bottom: 3px solid var(--retro-line); border-image: var(--retro-stripe);
 }
 /* During playback the header slides off-screen but its bottom edge would stay on the video: drop it. */
@@ -224,6 +245,41 @@ html .guide-date-tab-button.emby-tab-button-active, html .guide-date-tab-button:
 html .timeslotHeaders, html .guide-date-tab-button, html .guide-programTimeSlot { font-family: var(--retro-font-mono); }
 html .guideProgramName { font-weight: 600; }
 
+/* Controls whose stock styles hard-code Jellyfin blue instead of reading the palette variables */
+html .mdl-spinner__layer-1, html .mdl-spinner__layer-4 { border-color: var(--retro-accent); }
+html .mdl-spinner__layer-2 { border-color: var(--retro-accent-2); }
+html .mdl-spinner__layer-3 { border-color: var(--retro-accent-3); }
+html .mdl-slider { color: var(--retro-accent); }
+html .mdl-slider::-webkit-slider-thumb { background: var(--retro-accent); border-radius: 0; }   /* one pseudo-element per rule: */
+html .mdl-slider::-moz-range-thumb { background: var(--retro-accent); border-radius: 0; }       /* an unknown one voids a list */
+html .mdl-slider-background-lower, html .sliderMarker.watched, html .playbackProgress > div,
+html .iconOsdProgressInner { background-color: var(--retro-accent); }
+html .sliderBubble { background: var(--retro-bg-3); color: var(--retro-ink); border-radius: 0; font-family: var(--retro-font-mono); font-weight: 600; }
+html progress::-webkit-progress-value { background-color: var(--retro-accent); }
+html progress::-moz-progress-bar { background-color: var(--retro-accent); }
+html .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track { background: rgba(var(--retro-accent-rgb), 0.5); }
+html .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb { background: var(--retro-accent); }
+html .mdl-radio__focus-circle { background: var(--retro-focus); }
+html .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__inner-circle,
+html .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__outer-circle { color: var(--retro-focus); }
+html .listItemIcon:not(.listItemIcon-transparent) { background-color: var(--retro-accent); color: var(--retro-on-accent); border-radius: 0; }
+html .listItemImageButton:hover { background: rgba(var(--retro-accent-rgb), 0.2); color: var(--retro-accent); }
+html .button-accent-flat { color: var(--retro-accent) !important; }
+html .subtitleFeaturePillow, html .lyricsFeaturePillow { background: var(--retro-accent); color: var(--retro-on-accent); border-radius: 0; }
+
+/* Video player: times and the end-of-playback clock in the data face */
+html .osdTimeText, html .osdPositionText, html .osdDurationText, html .endsAtText, html .upNextDialog-countdownText { font-family: var(--retro-font-mono); font-weight: 500; }
+html .upNextDialog-button { border-radius: 0; }
+
+/* Popovers, menus, chips, tooltips and toasts: the same square corners as everything else */
+html .MuiPaper-rounded, html .MuiChip-root, html .MuiTooltip-tooltip, html .MuiToggleButton-root, html .MuiInputBase-root,
+html .toast, html .alphaPickerButton { border-radius: 0; }
+html .MuiPopover-paper, html .MuiMenu-paper { background-color: var(--retro-bg-2); background-image: none; border: 2px solid var(--retro-line); }
+html .MuiChip-root { font-family: var(--retro-font-mono); font-weight: 600; }
+html .toast { border-left: 0.3em solid var(--retro-accent); }
+html .alphaPickerButton { font-family: var(--retro-font-mono); font-weight: 500; }
+html .alphaPickerButton:hover, html .alphaPickerButton-selected { color: var(--retro-accent); }
+
 /* Misc */
 ::selection { background: var(--retro-accent); color: var(--retro-on-accent); }
 html *::-webkit-scrollbar-thumb:horizontal, html *::-webkit-scrollbar-thumb:vertical { background-color: var(--retro-accent-lo); border-radius: 0; }
@@ -239,6 +295,8 @@ html.layout-tv .sectionTitle { font-size: 2.1em; }
 html.layout-tv .emby-tab-button { font-size: 1.22em; letter-spacing: 0.01em; }
 html.layout-tv .itemMiscInfo { font-size: 1.05em; }
 html.layout-tv .itemName.infoText:not(.parentName) { font-size: 2.7em; white-space: normal; }   /* long titles wrap instead of truncating */
+/* The stock TV detail page starts a few pixels under the header; with a header edge that would cross the poster. */
+html.layout-tv .itemDetailPage .detailPageWrapperContainer { padding-top: 0.9em; }
 html.layout-tv .overview { font-size: 1em; color: var(--retro-ink); }
 html.layout-tv .detailsGroupItem .label { color: var(--retro-ink-2); }
 html.layout-tv .currentTimeText { font-family: var(--retro-font-mono); font-size: 1.05em; font-weight: 600; color: var(--retro-accent-2); }
